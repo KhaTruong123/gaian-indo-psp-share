@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gaian Indonesia PSP — MotionPay + Ajaib</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', 'SF Mono', monospace;
+  --bg: #f0f4f8;
+  --surface: #ffffff;
+  --surface2: #e8eef4;
+  --surface-elevated: #ffffff;
+  --border: rgba(30, 60, 100, 0.10);
+  --border-bright: rgba(30, 60, 100, 0.20);
+  --text: #1a2a3a;
+  --text-dim: #5a7090;
+  --text-bright: #0d1a2a;
+  --accent: #1a5fa8;
+  --accent-dim: rgba(26, 95, 168, 0.08);
+  --node-a: #c2410c;  /* Gaian = terracotta */
+  --node-a-dim: rgba(194, 65, 12, 0.10);
+  --node-b: #1a5fa8;  /* MotionPay = blue */
+  --node-b-dim: rgba(26, 95, 168, 0.10);
+  --node-c: #b45309;  /* Ajaib = amber */
+  --node-c-dim: rgba(180, 83, 9, 0.10);
+  --green: #0f766e;
+  --green-dim: rgba(15, 118, 110, 0.10);
+  --red: #b91c1c;
+  --red-dim: rgba(185, 28, 28, 0.10);
+  --amber: #b45309;
+  --amber-dim: rgba(180, 83, 9, 0.10);
+  --sage: #65a30d;
+  --sage-dim: rgba(101, 163, 13, 0.10);
+  --teal: #0f766e;
+  --teal-dim: rgba(15, 118, 110, 0.10);
+  --plum: #9f1239;
+  --plum-dim: rgba(159, 18, 57, 0.10);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1421;
+    --surface: #111d2e;
+    --surface2: #162438;
+    --surface-elevated: #182842;
+    --border: rgba(100, 160, 220, 0.10);
+    --border-bright: rgba(100, 160, 220, 0.22);
+    --text: #c8d8e8;
+    --text-dim: #7a8ea5;
+    --text-bright: #eaf2fb;
+    --accent: #4a90d9;
+    --accent-dim: rgba(74, 144, 217, 0.12);
+    --node-a: #fb923c;
+    --node-a-dim: rgba(251, 146, 60, 0.14);
+    --node-b: #60a5fa;
+    --node-b-dim: rgba(96, 165, 250, 0.14);
+    --node-c: #fbbf24;
+    --node-c-dim: rgba(251, 191, 36, 0.14);
+    --green: #5eead4;
+    --green-dim: rgba(94, 234, 212, 0.12);
+    --red: #fca5a5;
+    --red-dim: rgba(252, 165, 165, 0.12);
+    --amber: #fbbf24;
+    --amber-dim: rgba(251, 191, 36, 0.12);
+    --sage: #bef264;
+    --sage-dim: rgba(190, 242, 100, 0.12);
+    --teal: #5eead4;
+    --teal-dim: rgba(94, 234, 212, 0.12);
+    --plum: #fda4af;
+    --plum-dim: rgba(253, 164, 175, 0.12);
+  }
+}
+[data-theme="dark"] {
+  --bg: #0d1421;
+  --surface: #111d2e;
+  --surface2: #162438;
+  --surface-elevated: #182842;
+  --border: rgba(100, 160, 220, 0.10);
+  --border-bright: rgba(100, 160, 220, 0.22);
+  --text: #c8d8e8;
+  --text-dim: #7a8ea5;
+  --text-bright: #eaf2fb;
+  --accent: #4a90d9;
+  --accent-dim: rgba(74, 144, 217, 0.12);
+  --node-a: #fb923c;
+  --node-a-dim: rgba(251, 146, 60, 0.14);
+  --node-b: #60a5fa;
+  --node-b-dim: rgba(96, 165, 250, 0.14);
+  --node-c: #fbbf24;
+  --node-c-dim: rgba(251, 191, 36, 0.14);
+  --green: #5eead4;
+  --green-dim: rgba(94, 234, 212, 0.12);
+  --red: #fca5a5;
+  --red-dim: rgba(252, 165, 165, 0.12);
+  --amber: #fbbf24;
+  --amber-dim: rgba(251, 191, 36, 0.12);
+  --sage: #bef264;
+  --sage-dim: rgba(190, 242, 100, 0.12);
+  --teal: #5eead4;
+  --teal-dim: rgba(94, 234, 212, 0.12);
+  --plum: #fda4af;
+  --plum-dim: rgba(253, 164, 175, 0.12);
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 40px 24px 80px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
+  background-size: 24px 24px;
+  overflow-wrap: break-word;
+}
+
+.grid > *, .flex > * { min-width: 0; }
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  position: fixed; top: 16px; right: 16px; z-index: 300;
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface);
+  color: var(--text-dim); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; transition: background 0.15s, color 0.15s;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+.theme-toggle:hover { background: var(--surface2); color: var(--text); }
+
+/* Header */
+.page-header {
+  margin-bottom: 48px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.page-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+  display: flex; align-items: center; gap: 10px;
+}
+.page-eyebrow::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+}
+.page-title {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin: 0 0 12px;
+  color: var(--text-bright);
+  line-height: 1.2;
+}
+.page-subtitle {
+  font-size: 17px;
+  color: var(--text-dim);
+  margin: 0;
+  max-width: 70ch;
+}
+
+/* Section headers */
+.section {
+  margin-top: 56px;
+}
+.section__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--node-a);
+  margin-bottom: 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section__label::before {
+  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  background: currentColor;
+}
+.section__title {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  margin: 0 0 12px;
+  color: var(--text-bright);
+}
+.section__intro {
+  font-size: 15px;
+  color: var(--text-dim);
+  margin: 0 0 20px;
+  max-width: 75ch;
+}
+
+/* Section label color rotation */
+.section:nth-of-type(1) .section__label { color: var(--node-a); }
+.section:nth-of-type(2) .section__label { color: var(--node-b); }
+.section:nth-of-type(3) .section__label { color: var(--node-c); }
+.section:nth-of-type(4) .section__label { color: var(--plum); }
+
+/* Diagram shell */
+.diagram-shell { position: relative; margin: 16px 0 8px; }
+.diagram-shell__hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-dim);
+  margin-bottom: 8px;
+  opacity: 0.7;
+}
+.mermaid-wrap {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px 24px;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 420px;
+  cursor: grab;
+}
+.mermaid-wrap.is-panning { cursor: grabbing; user-select: none; }
+.mermaid-wrap--tall { min-height: 600px; }
+.mermaid-wrap--xl { min-height: 1000px; }
+.mermaid-wrap--xl .mermaid-viewport { min-height: 940px; }
+
+.zoom-controls {
+  position: absolute; top: 8px; right: 8px;
+  display: flex; gap: 2px; z-index: 10;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px; padding: 2px;
+}
+.zoom-controls button {
+  width: 28px; height: 28px; border: none; background: transparent;
+  color: var(--text-dim); font-family: var(--font-mono);
+  font-size: 14px; cursor: pointer; border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s, color 0.15s;
+}
+.zoom-controls button:hover { background: var(--border); color: var(--text); }
+.zoom-label {
+  font-family: var(--font-mono); font-size: 10px;
+  color: var(--text-dim); padding: 0 6px; white-space: nowrap;
+  display: flex; align-items: center;
+}
+.mermaid-viewport {
+  position: relative; overflow: hidden;
+  width: 100%; height: 100%; min-height: 360px;
+}
+.mermaid-canvas { position: absolute; top: 0; left: 0; }
+
+/* Mermaid overrides */
+.mermaid .nodeLabel { color: var(--text) !important; font-family: var(--font-body) !important; font-size: 15px !important; }
+.mermaid .edgeLabel { color: var(--text-dim) !important; background-color: var(--bg) !important; font-family: var(--font-mono) !important; font-size: 12px !important; }
+.mermaid .edgeLabel rect { fill: var(--bg) !important; }
+.mermaid .node rect, .mermaid .node circle, .mermaid .node polygon { stroke-width: 1.5px; }
+.mermaid .cluster rect { stroke-width: 1.2px !important; }
+.mermaid .cluster text { font-family: var(--font-mono) !important; font-size: 12px !important; font-weight: 600 !important; letter-spacing: 1px !important; text-transform: uppercase !important; }
+.mermaid .actor { stroke-width: 1.5px; }
+.mermaid .messageText { font-family: var(--font-mono) !important; font-size: 12px !important; }
+.mermaid .noteText { font-family: var(--font-body) !important; font-size: 13px !important; }
+
+/* Legend / key */
+.legend {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  padding: 14px 20px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-top: 12px;
+}
+.legend__item { display: flex; align-items: center; gap: 8px; color: var(--text-dim); }
+.legend__dot { width: 10px; height: 10px; border-radius: 50%; }
+.legend__dot--gaian { background: var(--node-a); }
+.legend__dot--motion { background: var(--node-b); }
+.legend__dot--ajaib { background: var(--node-c); }
+.legend__dot--user { background: var(--plum); }
+
+/* Key insight callout */
+.callout {
+  padding: 16px 20px;
+  border-left: 4px solid var(--accent);
+  background: var(--accent-dim);
+  border-radius: 0 8px 8px 0;
+  margin: 20px 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.callout__title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.callout strong { color: var(--text-bright); font-weight: 600; }
+
+/* Questions list */
+.questions {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 24px;
+}
+.questions ol {
+  margin: 0; padding: 0;
+  list-style: none;
+  counter-reset: q;
+}
+.questions ol li {
+  counter-increment: q;
+  padding: 10px 0 10px 32px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  font-size: 15px;
+}
+.questions ol li:last-child { border-bottom: none; }
+.questions ol li::before {
+  content: counter(q, decimal-leading-zero);
+  position: absolute; left: 0; top: 10px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.questions strong { color: var(--text-bright); font-weight: 600; }
+
+/* Table */
+.table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.table-scroll { overflow-x: auto; }
+.data-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 14px; line-height: 1.5;
+}
+.data-table th {
+  background: var(--surface2);
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 1.2px;
+  color: var(--text-dim);
+  text-align: left;
+  padding: 12px 16px;
+  border-bottom: 2px solid var(--border-bright);
+  white-space: nowrap;
+}
+.data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text);
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.status {
+  display: inline-flex; align-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px; font-weight: 500;
+  padding: 2px 8px; border-radius: 4px;
+}
+.status--yes { background: var(--green-dim); color: var(--green); }
+.status--no { background: var(--red-dim); color: var(--red); }
+.status--stack { background: var(--node-c-dim); color: var(--node-c); }
+
+@media (max-width: 768px) {
+  body { padding: 24px 12px 60px; }
+  .page-title { font-size: 28px; }
+  .section__title { font-size: 20px; }
+  .mermaid-wrap { padding: 20px 12px; min-height: 380px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" title="Toggle theme" aria-label="Toggle light/dark theme"></button>
+
+<div class="container">
+
+<header class="page-header">
+  <div class="page-eyebrow">Indonesia Expansion · 2026-04-24</div>
+  <h1 class="page-title">Gaian Indonesia PSP Architecture</h1>
+  <p class="page-subtitle">Indonesia has no single PSP like Holdstation that does both USDT offramp AND fiat payout. To launch, Gaian stacks two partners: <strong>Ajaib</strong> turns USDT into IDR, <strong>MotionPay</strong> delivers IDR to merchants. This document walks through the model end-to-end for call prep.</p>
+</header>
+
+<section class="section" style="margin-top: 32px;">
+  <div class="section__label">The Problem</div>
+  <h2 class="section__title">Two Partners, One Rail</h2>
+  <p style="font-size:16px; line-height:1.7; max-width:72ch; color:var(--text);">
+    A stablecoin payment rail needs three things: <strong>(1)</strong> accept USDT from the user, <strong>(2)</strong> convert USDT to local fiat, <strong>(3)</strong> deliver fiat to the merchant's bank. <strong style="color:var(--node-c);">Ajaib</strong> handles step 2. <strong style="color:var(--node-b);">MotionPay</strong> handles step 3. Gaian is the orchestrator.
+  </p>
+  <div class="callout" style="margin-top:20px;">
+    <div class="callout__title">Key architectural note</div>
+    MotionPay's <strong>Escrow wallet is registered under Ajaib's name</strong> (sender = recipient for reconciliation). Gaian operates the escrow via API but doesn't own it on paper. Inside MotionPay, <strong>per-user virtual IDR wallets</strong> receive distributions from escrow, then pay merchants.
+  </div>
+</section>
+
+<!-- ============ DIAGRAM 1: SYSTEM MAP ============ -->
+<section class="section">
+  <div class="section__label">Diagram 01</div>
+  <h2 class="section__title">Full System Map</h2>
+  <div class="diagram-shell">
+    <p class="diagram-shell__hint">Ctrl/Cmd + wheel to zoom · drag to pan · use controls top-right</p>
+    <div class="mermaid-wrap mermaid-wrap--xl">
+      <div class="zoom-controls">
+        <button type="button" data-action="zoom-in" title="Zoom in">+</button>
+        <button type="button" data-action="zoom-out" title="Zoom out">&minus;</button>
+        <button type="button" data-action="zoom-fit" title="Smart fit">&#8634;</button>
+        <button type="button" data-action="zoom-one" title="1:1">1:1</button>
+        <span class="zoom-label">Loading...</span>
+      </div>
+      <div class="mermaid-viewport">
+        <div class="mermaid mermaid-canvas"></div>
+      </div>
+    </div>
+    <script type="text/plain" class="diagram-source">
+flowchart TB
+  subgraph Lane1["LANE 1 — USER PAYMENT FLOW (real-time, per transaction)"]
+    direction LR
+    User["👤 User<br/>via Phantom wallet"]:::user
+    GW1["Gaian<br/>USDT wallet"]:::gaian
+    Esc1["MotionPay Escrow<br/>(under Ajaib name)"]:::escrow
+    UVW["User virtual<br/>IDR wallet<br/>(inside MotionPay)"]:::motion
+    Merchant["🏪 Merchant"]:::user
+    User ==>|USDT| GW1
+    GW1 ==>|"trigger payout"| Esc1
+    Esc1 ==>|"distribute IDR"| UVW
+    UVW ==>|IDR payout| Merchant
+  end
+
+  subgraph Lane2["LANE 2 — DEPOSIT FLOW (upfront, batch — fills the escrow BEFORE users pay)"]
+    direction LR
+    GW2["Gaian<br/>USDT wallet"]:::gaian
+    AjRecv["Ajaib<br/>USDT offramp wallet"]:::ajaib
+    AjBank["Ajaib<br/>IDR bank"]:::ajaib
+    Esc2["MotionPay Escrow<br/>(under Ajaib name)"]:::escrow
+    GW2 -.->|batch USDT upfront| AjRecv
+    AjRecv -.->|convert| AjBank
+    AjBank -.->|IDR wire| Esc2
+  end
+
+  subgraph Lane3["LANE 3 — KYC SHARING (one-time per user, before first payment)"]
+    direction LR
+    EU["👤 End user"]:::user
+    GAPI["Gaian API<br/>+ KYC engine<br/>(applies Ajaib + MotionPay rules)"]:::gaian
+    Partners["Ajaib + MotionPay<br/>(receive KYC report)"]:::shared
+    EU ==>|submit identity| GAPI
+    GAPI ==>|share passed KYC| Partners
+  end
+
+  GW1 -. same wallet .- GW2
+  Esc1 -. same escrow .- Esc2
+
+  classDef user fill:#9f123922,stroke:#9f1239,stroke-width:2px
+  classDef gaian fill:#c2410c33,stroke:#c2410c,stroke-width:2.5px
+  classDef motion fill:#1a5fa833,stroke:#1a5fa8,stroke-width:2px
+  classDef ajaib fill:#b4530933,stroke:#b45309,stroke-width:2px
+  classDef escrow fill:#0f766e33,stroke:#0f766e,stroke-width:3px
+  classDef shared fill:#6d28d933,stroke:#6d28d9,stroke-width:2px
+    </script>
+  </div>
+</section>
+
+<!-- ============ DIAGRAM 2: PER-TRANSACTION ============ -->
+<section class="section">
+  <div class="section__label">Diagram 02</div>
+  <h2 class="section__title">User Payment Flow</h2>
+  <div class="diagram-shell">
+    <p class="diagram-shell__hint">Ctrl/Cmd + wheel to zoom · drag to pan · use controls top-right</p>
+    <div class="mermaid-wrap mermaid-wrap--xl">
+      <div class="zoom-controls">
+        <button type="button" data-action="zoom-in" title="Zoom in">+</button>
+        <button type="button" data-action="zoom-out" title="Zoom out">&minus;</button>
+        <button type="button" data-action="zoom-fit" title="Smart fit">&#8634;</button>
+        <button type="button" data-action="zoom-one" title="1:1">1:1</button>
+        <span class="zoom-label">Loading...</span>
+      </div>
+      <div class="mermaid-viewport">
+        <div class="mermaid mermaid-canvas"></div>
+      </div>
+    </div>
+    <script type="text/plain" class="diagram-source">
+sequenceDiagram
+  autonumber
+  actor User
+  participant Wallet as Phantom wallet
+  participant Gaian
+  participant MP as MotionPay
+  participant Merchant
+
+  User->>Wallet: Scan merchant QR
+  Wallet->>Gaian: Request quote
+  Gaian-->>Wallet: Pay 5 USDT
+  User->>Wallet: Agree
+  Wallet->>Gaian: Send 5 USDT
+  Gaian->>MP: Distribute from Escrow to user wallet, pay merchant
+  MP->>Merchant: IDR lands in merchant bank
+  MP-->>Gaian: Success
+  Gaian-->>Wallet: Payment complete
+  Wallet-->>User: Paid
+    </script>
+  </div>
+</section>
+
+<!-- ============ DIAGRAM 3: BATCH OFFRAMP ============ -->
+<section class="section">
+  <div class="section__label">Diagram 03</div>
+  <h2 class="section__title">Deposit / Offramp Flow</h2>
+  <div class="diagram-shell">
+    <p class="diagram-shell__hint">Ctrl/Cmd + wheel to zoom · drag to pan · use controls top-right</p>
+    <div class="mermaid-wrap mermaid-wrap--xl">
+      <div class="zoom-controls">
+        <button type="button" data-action="zoom-in" title="Zoom in">+</button>
+        <button type="button" data-action="zoom-out" title="Zoom out">&minus;</button>
+        <button type="button" data-action="zoom-fit" title="Smart fit">&#8634;</button>
+        <button type="button" data-action="zoom-one" title="1:1">1:1</button>
+        <span class="zoom-label">Loading...</span>
+      </div>
+      <div class="mermaid-viewport">
+        <div class="mermaid mermaid-canvas"></div>
+      </div>
+    </div>
+    <script type="text/plain" class="diagram-source">
+sequenceDiagram
+  autonumber
+  participant Gaian
+  participant Ajaib
+  participant MP as MotionPay Escrow
+
+  Gaian->>Ajaib: Offramp request 100k USDT
+  Ajaib-->>Gaian: Quote 2,000,000,000 IDR
+  Gaian->>Ajaib: Send 100k USDT
+  Ajaib->>Ajaib: Convert USDT to IDR
+  Ajaib->>MP: Wire 2,000,000,000 IDR to Escrow
+  MP-->>Gaian: Escrow topped up
+
+  Note over Ajaib,MP: Sender Ajaib equals recipient Ajaib<br/>MotionPay books reconcile cleanly
+    </script>
+  </div>
+</section>
+
+<!-- ============ DIAGRAM 4: KYC SHARING ============ -->
+<section class="section">
+  <div class="section__label">Diagram 04</div>
+  <h2 class="section__title">KYC Sharing Flow</h2>
+  <div class="diagram-shell">
+    <p class="diagram-shell__hint">Ctrl/Cmd + wheel to zoom · drag to pan · use controls top-right</p>
+    <div class="mermaid-wrap mermaid-wrap--xl">
+      <div class="zoom-controls">
+        <button type="button" data-action="zoom-in" title="Zoom in">+</button>
+        <button type="button" data-action="zoom-out" title="Zoom out">&minus;</button>
+        <button type="button" data-action="zoom-fit" title="Smart fit">&#8634;</button>
+        <button type="button" data-action="zoom-one" title="1:1">1:1</button>
+        <span class="zoom-label">Loading...</span>
+      </div>
+      <div class="mermaid-viewport">
+        <div class="mermaid mermaid-canvas"></div>
+      </div>
+    </div>
+    <script type="text/plain" class="diagram-source">
+sequenceDiagram
+  autonumber
+  actor EndUser as End user
+  participant Gaian as Gaian API<br/>+ KYC engine
+  participant Ajaib
+  participant MP as MotionPay
+
+  EndUser->>Gaian: Submit identity docs
+  Gaian->>Gaian: Run KYC (apply Ajaib + MotionPay rules)
+  Gaian-->>EndUser: KYC passed
+  Gaian->>Ajaib: Share KYC report
+  Gaian->>MP: Share KYC report
+  Ajaib-->>Gaian: Acknowledged
+  MP-->>Gaian: User provisioned, virtual wallet ready
+
+  Note over EndUser,MP: Gaian does NOT distribute transactions directly.<br/>User interacts via wallet provider (e.g. Phantom).<br/>Gaian KYBs the wallet provider.
+    </script>
+  </div>
+</section>
+
+<!-- ============ CALL PREP ============ -->
+<section class="section">
+  <div class="section__label">Call Preparation</div>
+  <h2 class="section__title">What To Ask Each Partner</h2>
+  <p class="section__intro" style="max-width:72ch;">
+    Questions grouped by partner. Answers determine whether the architecture above is viable, and where Gaian's operational risk lives.
+  </p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:16px;">
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--node-b); border-radius:10px; padding:20px 24px;">
+      <div style="font-family:var(--font-mono); font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--node-b); margin-bottom:12px;">
+        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--node-b); margin-right:8px;"></span>For MotionPay
+      </div>
+      <ol style="padding-left:20px; margin:0; font-size:14px; line-height:1.7;">
+        <li><strong>Escrow under Gaian's name instead?</strong> If Gaian sets up an Indonesian entity, can that entity open the Escrow under MotionPay directly? Reason: Ajaib may only offramp 1st-party — meaning Gaian sends USDT to Ajaib, Ajaib wires IDR to a bank account under Gaian's name, and that bank account then tops up the Escrow. Which model does MotionPay prefer / support?</li>
+        <li><strong>Virtual wallet first-time setup latency:</strong> how long does it take to create a per-user virtual wallet? Pain point: the moment a user finishes KYC with Gaian, they should be able to pay a merchant immediately — no waiting.</li>
+        <li><strong>Failure modes:</strong> merchant bank rejects — funds return to virtual wallet, escrow, or hold? How long to resolve?</li>
+        <li><strong>Balance visibility:</strong> real-time API for Escrow + virtual wallet balances? Low-balance webhooks?</li>
+        <li><strong>Reconciliation:</strong> daily settlement CSV? Matches our on-chain USDT record? Cutoff time?</li>
+        <li><strong>Wallet-provider declaration:</strong> Gaian doesn't distribute transactions directly — users interact via a wallet provider (e.g. Phantom), which Gaian KYBs. Does MotionPay require us to declare these wallet providers? Any additional paperwork per provider?</li>
+      </ol>
+    </div>
+
+    <div style="background:var(--surface); border:1px solid var(--border); border-left:4px solid var(--node-c); border-radius:10px; padding:20px 24px;">
+      <div style="font-family:var(--font-mono); font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--node-c); margin-bottom:12px;">
+        <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--node-c); margin-right:8px;"></span>For Ajaib
+      </div>
+      <ol style="padding-left:20px; margin:0; font-size:14px; line-height:1.7;">
+        <li><strong>Corporate offramp:</strong> minimum batch size? Max daily/monthly limit? KYB for Gaian?</li>
+        <li><strong>1st-party vs 3rd-party settlement:</strong> can Ajaib wire IDR to a third-party-held account (MotionPay Escrow in Ajaib's name)? Or only to a bank account under the sender's own name? If 1st-party-only, confirm alternate model: Ajaib → Gaian's Indonesian bank account → Gaian tops up Escrow.</li>
+        <li><strong>Quote validity:</strong> how long is a quote locked? Spot-only or lock-in available?</li>
+        <li><strong>Settlement speed:</strong> USDT received → IDR landed — minutes, hours, T+1?</li>
+        <li><strong>Rate vs spread:</strong> reference rate source (Binance? OTC?)? Spread %?</li>
+        <li><strong>Wallet-provider declaration:</strong> Gaian doesn't distribute transactions directly — users interact via a wallet provider (e.g. Phantom), which Gaian KYBs. Does Ajaib require us to declare these wallet providers?</li>
+      </ol>
+    </div>
+
+  </div>
+
+</section>
+
+</div>
+
+<script>
+// Theme toggle
+(function() {
+  var toggle = document.getElementById('themeToggle');
+  var saved = localStorage.getItem('theme');
+  var initial = saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  if (saved) document.documentElement.setAttribute('data-theme', initial);
+  toggle.textContent = initial === 'dark' ? '☀' : '☾';
+  toggle.addEventListener('click', function() {
+    var current = document.documentElement.getAttribute('data-theme')
+      || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    var next = current === 'light' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    toggle.textContent = next === 'dark' ? '☀' : '☾';
+  });
+})();
+</script>
+
+<script type="module">
+import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+const isDark = document.documentElement.getAttribute('data-theme') === 'dark'
+  || (!document.documentElement.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  look: 'classic',
+  themeVariables: {
+    primaryColor: isDark ? '#1e3a5f' : '#dbeafe',
+    primaryBorderColor: isDark ? '#60a5fa' : '#1a5fa8',
+    primaryTextColor: isDark ? '#eaf2fb' : '#1a2a3a',
+    secondaryColor: isDark ? '#3a2519' : '#fed7aa',
+    secondaryBorderColor: isDark ? '#fb923c' : '#c2410c',
+    secondaryTextColor: isDark ? '#fef2e8' : '#7c2d0a',
+    tertiaryColor: isDark ? '#3a2a0d' : '#fef3c7',
+    tertiaryBorderColor: isDark ? '#fbbf24' : '#b45309',
+    tertiaryTextColor: isDark ? '#fef7d3' : '#78350f',
+    lineColor: isDark ? '#7a8ea5' : '#5a7090',
+    fontSize: '15px',
+    fontFamily: 'DM Sans, system-ui, sans-serif',
+    noteBkgColor: isDark ? '#1e293b' : '#fefce8',
+    noteTextColor: isDark ? '#f1f5f9' : '#1e293b',
+    noteBorderColor: isDark ? '#fbbf24' : '#d97706',
+    actorBkg: isDark ? '#1e3a5f' : '#dbeafe',
+    actorBorder: isDark ? '#60a5fa' : '#1a5fa8',
+    actorTextColor: isDark ? '#eaf2fb' : '#1a2a3a',
+    signalColor: isDark ? '#7a8ea5' : '#5a7090',
+    signalTextColor: isDark ? '#c8d8e8' : '#1a2a3a',
+    labelBoxBkgColor: isDark ? '#182842' : '#f0f4f8',
+    labelBoxBorderColor: isDark ? '#60a5fa' : '#1a5fa8',
+    labelTextColor: isDark ? '#c8d8e8' : '#1a2a3a',
+    loopTextColor: isDark ? '#c8d8e8' : '#1a2a3a',
+    activationBkgColor: isDark ? '#2a3f5f' : '#cfe0f0',
+    activationBorderColor: isDark ? '#60a5fa' : '#1a5fa8',
+    sequenceNumberColor: isDark ? '#0d1421' : '#ffffff'
+  }
+});
+
+const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
+let activeDrag = null;
+addEventListener('mousemove', (e) => activeDrag?.onMove(e));
+addEventListener('mouseup', () => { activeDrag?.onEnd(); activeDrag = null; });
+
+async function initDiagram(shell) {
+  const wrap = shell.querySelector('.mermaid-wrap');
+  const viewport = shell.querySelector('.mermaid-viewport');
+  const canvas = shell.querySelector('.mermaid-canvas');
+  const source = shell.querySelector('.diagram-source');
+  const label = shell.querySelector('.zoom-label');
+
+  let zoom = 1;
+  let panX = 0, panY = 0;
+
+  try {
+    const code = source.textContent.trim();
+    const id = 'd-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+    const { svg } = await mermaid.render(id, code);
+    canvas.innerHTML = svg;
+    const svgEl = canvas.querySelector('svg');
+    if (svgEl) {
+      svgEl.removeAttribute('height');
+      svgEl.style.maxWidth = 'none';
+      svgEl.style.display = 'block';
+    }
+    requestAnimationFrame(fit);
+  } catch (err) {
+    console.error('Mermaid render failed:', err);
+    label.textContent = 'Error: ' + (err.message || 'Render failed');
+    return;
+  }
+
+  function apply() {
+    const svgEl = canvas.querySelector('svg');
+    if (!svgEl) return;
+    const bbox = svgEl.getBBox ? svgEl.getBBox() : { width: 800, height: 400 };
+    const w = bbox.width * zoom;
+    const h = bbox.height * zoom;
+    svgEl.style.width = w + 'px';
+    svgEl.style.height = h + 'px';
+    canvas.style.transform = 'translate(' + panX + 'px,' + panY + 'px)';
+    label.textContent = Math.round(zoom * 100) + '%';
+  }
+
+  function fit() {
+    const svgEl = canvas.querySelector('svg');
+    if (!svgEl) return;
+    const bbox = svgEl.getBBox();
+    const vw = viewport.clientWidth - 32;
+    const vh = viewport.clientHeight - 32;
+    if (bbox.width > 0 && bbox.height > 0) {
+      zoom = clamp(Math.min(vw / bbox.width, vh / bbox.height), 0.3, 2.5);
+    }
+    panX = 0; panY = 0;
+    apply();
+  }
+
+  shell.querySelector('[data-action="zoom-in"]').onclick = () => { zoom = clamp(zoom * 1.2, 0.3, 4); apply(); };
+  shell.querySelector('[data-action="zoom-out"]').onclick = () => { zoom = clamp(zoom / 1.2, 0.3, 4); apply(); };
+  shell.querySelector('[data-action="zoom-fit"]').onclick = fit;
+  shell.querySelector('[data-action="zoom-one"]').onclick = () => { zoom = 1; panX = 0; panY = 0; apply(); };
+
+  wrap.addEventListener('wheel', (e) => {
+    if (e.ctrlKey || e.metaKey) {
+      e.preventDefault();
+      const delta = e.deltaY < 0 ? 1.08 : 1 / 1.08;
+      zoom = clamp(zoom * delta, 0.3, 4);
+      apply();
+    }
+  }, { passive: false });
+
+  wrap.addEventListener('mousedown', (e) => {
+    if (e.target.closest('.zoom-controls')) return;
+    const startX = e.clientX - panX;
+    const startY = e.clientY - panY;
+    wrap.classList.add('is-panning');
+    activeDrag = {
+      onMove: (me) => { panX = me.clientX - startX; panY = me.clientY - startY; apply(); },
+      onEnd: () => { wrap.classList.remove('is-panning'); }
+    };
+  });
+
+  wrap.addEventListener('dblclick', fit);
+  addEventListener('resize', fit);
+}
+
+document.querySelectorAll('.diagram-shell').forEach(initDiagram);
+</script>
+
+</body>
+</html>
